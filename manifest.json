@@ -1,0 +1,10 @@
+{
+  "name": "Hybrid Athlete PPL Tracker",
+  "short_name": "Hybrid PPL",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "description": "Six-week PPL, running, swimming and recovery tracker."
+}

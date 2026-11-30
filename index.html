@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Personal six-week hybrid PPL training tracker for strength, running, swimming and recovery.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Hybrid Athlete | PPL Tracker</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand-mark">HA</div>
+  <div class="brand-copy"><div class="eyebrow">PERSONAL TRAINING SYSTEM</div><h1>Hybrid Athlete</h1></div>
+  <button class="icon-btn" id="exportQuick" aria-label="Export backup" title="Export backup">⇩</button>
+</header>
+
+<main class="app-shell">
+  <section class="page active" id="page-dashboard">
+    <div class="page-heading"><div><div class="eyebrow">YOUR TRAINING OVERVIEW</div><h2>Dashboard</h2></div><span class="pill" id="weekPill">WEEK 1 / 6</span></div>
+    <div class="hero-card">
+      <div class="hero-top"><span class="eyebrow">SIX-WEEK HYBRID BLOCK</span><span class="live-dot">● ACTIVE PLAN</span></div>
+      <div class="hero-title">Build strength.<br><span>Own your endurance.</span></div>
+      <p>Hypertrophy + cardiovascular and muscular endurance.</p>
+      <div class="progress-meta"><span>Overall completion</span><strong id="overallPct">0%</strong></div>
+      <div class="progress-track"><div class="progress-fill" id="overallBar"></div></div>
+    </div>
+    <div class="stat-grid">
+      <article class="stat-card"><span class="stat-icon">▣</span><span class="stat-label">GYM</span><strong id="gymStat">0/36</strong><small>sessions completed</small></article>
+      <article class="stat-card"><span class="stat-icon">↗</span><span class="stat-label">RUNNING</span><strong id="runStat">0/18</strong><small>sessions completed</small></article>
+      <article class="stat-card"><span class="stat-icon">≋</span><span class="stat-label">SWIMMING</span><strong id="swimStat">0/18</strong><small>sessions completed</small></article>
+      <article class="stat-card"><span class="stat-icon">♥</span><span class="stat-label">BODY WEIGHT</span><strong id="weightStat">—</strong><small>latest check-in · kg</small></article>
+    </div>
+    <div class="section-head"><div><div class="eyebrow">TODAY'S SESSION</div><h3 id="todayTitle">Push A · Upper chest</h3></div><span class="pill muted-pill" id="todayDay">SUNDAY</span></div>
+    <article class="surface-card today-card" id="todayCard"></article>
+    <div class="section-head"><div><div class="eyebrow">THIS WEEK</div><h3>Training checklist</h3></div><select id="dashboardWeek" class="compact-select" aria-label="Select week"></select></div>
+    <div class="surface-card" id="weekChecklist"></div>
+    <div class="tip-card"><strong>Coach's reminder</strong><p>Keep most compound sets 1–3 reps shy of failure. Your goal is consistent progression, not exhaustion.</p></div>
+  </section>
+
+  <section class="page" id="page-gym">
+    <div class="page-heading"><div><div class="eyebrow">RESISTANCE TRAINING</div><h2>Gym tracker</h2></div><span class="pill">PPL × 2</span></div>
+    <div class="surface-card">
+      <div class="form-grid">
+        <label>Training week<select id="gymWeek"></select></label>
+        <label>Workout<select id="gymDay"></select></label>
+      </div>
+      <label>Exercise<select id="gymExercise"></select></label>
+      <div class="form-grid three">
+        <label>Weight (kg)<input id="gymWeight" type="number" min="0" step="0.5" placeholder="e.g. 65"></label>
+        <label>Reps per set<input id="gymReps" type="text" placeholder="10, 9, 8, 8"></label>
+        <label>RPE<select id="gymRpe"><option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option></select></label>
+      </div>
+      <label>Notes (optional)<input id="gymNotes" type="text" placeholder="Form, fatigue, assistance used…"></label>
+      <button class="primary-btn full-btn" id="saveGym">Save exercise record</button>
+    </div>
+    <div class="section-head"><div><div class="eyebrow">PROGRESSION HISTORY</div><h3>Recent gym records</h3></div></div>
+    <div class="surface-card" id="gymRecords"><p class="empty-state">No gym records yet. Log your first exercise above.</p></div>
+    <div class="tip-card"><strong>Pull-up progression</strong><p>Log strict bodyweight reps, assisted reps (include assistance in notes), or weighted pull-ups. Aim to build controlled reps before adding load.</p></div>
+  </section>
+
+  <section class="page" id="page-cardio">
+    <div class="page-heading"><div><div class="eyebrow">ENGINE DEVELOPMENT</div><h2>Cardio tracker</h2></div><span class="pill">3 RUNS + 3 SWIMS</span></div>
+    <div class="surface-card">
+      <div class="form-grid">
+        <label>Week<select id="cardioWeek"></select></label>
+        <label>Activity<select id="cardioActivity"><option>Running</option><option>Swimming</option></select></label>
+      </div>
+      <div class="form-grid">
+        <label>Session type<select id="cardioType"><option>Zone 2 / Easy</option><option>Tempo</option><option>Intervals</option><option>Long endurance</option><option>Technique swim</option><option>Moderate swim</option><option>Recovery swim</option></select></label>
+        <label>Duration (minutes)<input id="cardioDuration" type="number" min="1" placeholder="40"></label>
+      </div>
+      <div class="form-grid three">
+        <label>Distance (km)<input id="cardioDistance" type="number" min="0" step="0.01" placeholder="5.0"></label>
+        <label>Avg HR (bpm)<input id="cardioHr" type="number" min="0" placeholder="150"></label>
+        <label>Effort (1–10)<input id="cardioEffort" type="number" min="1" max="10" placeholder="6"></label>
+      </div>
+      <label>Garmin/manual notes<input id="cardioNotes" type="text" placeholder="Pace, laps, conditions…"></label>
+      <button class="primary-btn full-btn" id="saveCardio">Save cardio session</button>
+    </div>
+    <div class="section-head"><div><div class="eyebrow">ACTIVITY HISTORY</div><h3>Recent sessions</h3></div></div>
+    <div class="surface-card" id="cardioRecords"><p class="empty-state">No cardio sessions yet.</p></div>
+  </section>
+
+  <section class="page" id="page-recovery">
+    <div class="page-heading"><div><div class="eyebrow">READINESS & WELLNESS</div><h2>Recovery</h2></div><span class="pill">WEEKLY CHECK-IN</span></div>
+    <div class="surface-card">
+      <div class="form-grid">
+        <label>Week<select id="recoveryWeek"></select></label>
+        <label>Body weight (kg)<input id="bodyWeight" type="number" min="0" step="0.1" placeholder="64.0"></label>
+      </div>
+      <div class="form-grid">
+        <label>Average sleep (hours)<input id="sleepHours" type="number" min="0" max="24" step="0.1" placeholder="8"></label>
+        <label>Recovery (1–10)<input id="recoveryScore" type="number" min="1" max="10" placeholder="7"></label>
+      </div>
+      <div class="form-grid">
+        <label>Leg soreness (1–10)<input id="sorenessScore" type="number" min="1" max="10" placeholder="3"></label>
+        <label>Energy (1–10)<input id="energyScore" type="number" min="1" max="10" placeholder="7"></label>
+      </div>
+      <label>Notes<input id="recoveryNotes" type="text" placeholder="Fatigue, aches, appetite, stress…"></label>
+      <button class="primary-btn full-btn" id="saveRecovery">Save weekly check-in</button>
+    </div>
+    <div class="section-head"><div><div class="eyebrow">WELLNESS HISTORY</div><h3>Previous check-ins</h3></div></div>
+    <div class="surface-card" id="recoveryRecords"><p class="empty-state">No check-ins yet.</p></div>
+    <div class="warning-card"><strong>Training safety</strong><p>Do not push through sharp or worsening pain, dizziness, unusual breathlessness, or unresolved cramping. Reduce load and seek appropriate medical assessment when needed.</p></div>
+  </section>
+
+  <section class="page" id="page-coach">
+    <div class="page-heading"><div><div class="eyebrow">YOUR TRAINING ANALYST</div><h2>AI Coach</h2></div><span class="pill accent-pill">CHATGPT READY</span></div>
+    <div class="coach-intro"><div class="coach-orb">✳</div><div><h3>Make your training data useful.</h3><p>Export your logs and share them with ChatGPT for daily or weekly analysis.</p></div></div>
+    <div class="surface-card">
+      <h3>Daily training review</h3>
+      <p class="muted-copy">Generate a prompt using your latest entries. Copy it into ChatGPT after training.</p>
+      <button class="secondary-btn full-btn" id="dailyPrompt">Generate daily analysis prompt</button>
+    </div>
+    <div class="surface-card">
+      <h3>Weekly performance report</h3>
+      <p class="muted-copy">Review hypertrophy, pull-up progress, running, swimming, recovery and training balance.</p>
+      <button class="primary-btn full-btn" id="weeklyPrompt">Generate weekly AI report prompt</button>
+    </div>
+    <div class="surface-card">
+      <h3>Export training data</h3>
+      <div class="button-row"><button class="secondary-btn" id="exportJson">Download JSON backup</button><button class="secondary-btn" id="exportCsv">Download CSV</button></div>
+      <p class="muted-copy">Your workout data stays on this device unless you export or share it. Review the report before sharing personal information.</p>
+    </div>
+    <div class="surface-card">
+      <h3>AI analysis prompt</h3>
+      <textarea id="aiOutput" rows="10" placeholder="Your generated analysis prompt will appear here…"></textarea>
+      <button class="primary-btn full-btn" id="copyPrompt">Copy prompt</button>
+      <p class="muted-copy" id="copyStatus" aria-live="polite"></p>
+    </div>
+    <div class="tip-card"><strong>Important</strong><p>This first version does not call the OpenAI API or sync automatically. It prepares your data and prompts for use in ChatGPT. API automation can be added later through a secure backend.</p></div>
+  </section>
+
+  <section class="page" id="page-settings">
+    <div class="page-heading"><div><div class="eyebrow">APP PREFERENCES</div><h2>Settings</h2></div><span class="pill">LOCAL-FIRST</span></div>
+    <div class="surface-card">
+      <h3>Six-week programme</h3>
+      <p class="muted-copy">Start date and selected week are used for organising your log. The plan begins with Sunday Push A and Saturday gym rest.</p>
+      <label>Programme start date<input type="date" id="startDate"></label>
+      <label>Current training week<select id="settingsWeek"></select></label>
+      <button class="primary-btn full-btn" id="saveSettings">Save programme settings</button>
+    </div>
+    <div class="surface-card">
+      <h3>Data management</h3>
+      <div class="button-row"><button class="secondary-btn" id="settingsBackup">Download backup</button><button class="secondary-btn" id="restoreButton">Restore backup</button></div>
+      <input type="file" id="restoreFile" accept="application/json" class="file-input">
+      <button class="danger-btn full-btn" id="clearData">Delete all local data</button>
+    </div>
+    <div class="surface-card">
+      <h3>About this app</h3>
+      <p class="muted-copy">Hybrid Athlete PPL Tracker · Version 1.0<br>Designed for personal training logs. Weight: kilograms · Running: kilometres · Swimming: metres can be entered as kilometres/decimal distance for now.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav" aria-label="Main navigation">
+  <button class="nav-item active" data-page="dashboard"><span>⌂</span><small>Home</small></button>
+  <button class="nav-item" data-page="gym"><span>▣</span><small>Gym</small></button>
+  <button class="nav-item" data-page="cardio"><span>↗</span><small>Cardio</small></button>
+  <button class="nav-item" data-page="recovery"><span>♥</span><small>Recovery</small></button>
+  <button class="nav-item" data-page="coach"><span>✳</span><small>AI Coach</small></button>
+  <button class="nav-item" data-page="settings"><span>⚙</span><small>More</small></button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
