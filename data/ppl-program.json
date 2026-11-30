@@ -1,0 +1,46 @@
+
+{
+  "weeks": 6,
+  "units": {
+    "weight": "kg",
+    "running_distance": "km",
+    "swimming_distance": "km"
+  },
+  "schedule": [
+    {
+      "day": "Sunday",
+      "workout": "Push A",
+      "focus": "Upper chest"
+    },
+    {
+      "day": "Monday",
+      "workout": "Pull A",
+      "focus": "Lat width and pull-ups"
+    },
+    {
+      "day": "Tuesday",
+      "workout": "Legs A",
+      "focus": "Quads"
+    },
+    {
+      "day": "Wednesday",
+      "workout": "Push B",
+      "focus": "Delts"
+    },
+    {
+      "day": "Thursday",
+      "workout": "Pull B",
+      "focus": "Back thickness and pull-ups"
+    },
+    {
+      "day": "Friday",
+      "workout": "Legs B",
+      "focus": "Hamstrings and glutes"
+    },
+    {
+      "day": "Saturday",
+      "workout": "Gym rest",
+      "focus": "Long easy run"
+    }
+  ]
+}
